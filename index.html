@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oval Dash — 2D Car Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hud">
+      <div class="hud-group">
+        <div class="stat">
+          <span class="label">SCORE</span>
+          <span class="value accent" id="scoreVal">0</span>
+        </div>
+        <div class="stat">
+          <span class="label">LAPS</span>
+          <span class="value" id="lapsVal">0</span>
+        </div>
+        <div class="stat">
+          <span class="label">STREAK</span>
+          <span class="value gold" id="streakVal">x1</span>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="stat">
+          <span class="label">LAP TIME</span>
+          <span class="value mono" id="lapTimeVal">0.00s</span>
+        </div>
+        <div class="stat">
+          <span class="label">BEST LAP</span>
+          <span class="value mono" id="bestLapVal">--</span>
+        </div>
+        <div class="stat">
+          <span class="label">BEST SCORE</span>
+          <span class="value" id="bestScoreVal">0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="muteBtn" class="btn btn-icon" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button id="pauseBtn" class="btn btn-icon" title="Pause (P)" aria-label="Pause">⏸</button>
+        <button id="restartBtn" class="btn" title="Restart (R)">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" width="1100" height="680"></canvas>
+
+      <div class="speedometer" aria-hidden="true">
+        <span class="speed-num" id="speedVal">0</span>
+        <span class="speed-unit">KM/H</span>
+      </div>
+
+      <div class="overlay" id="startOverlay">
+        <div class="modal">
+          <div class="badge">2D OVAL RACER</div>
+          <h1>Oval Dash</h1>
+          <p class="subtitle">
+            Drive counter-clockwise around the oval track. Every completed lap earns
+            <strong>points</strong> — stay on the asphalt for <strong>Clean Lap</strong> bonuses
+            and build your streak multiplier!
+          </p>
+          <div class="controls-grid">
+            <div><kbd>W</kbd> / <kbd>↑</kbd> Accelerate</div>
+            <div><kbd>S</kbd> / <kbd>↓</kbd> Brake / Reverse</div>
+            <div><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd> Steer</div>
+            <div><kbd>Space</kbd> Drift</div>
+            <div><kbd>P</kbd> Pause</div>
+            <div><kbd>R</kbd> Restart</div>
+          </div>
+          <button id="startBtn" class="btn btn-primary btn-lg">Start Driving</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="pauseOverlay">
+        <div class="modal modal-sm">
+          <h2>Paused</h2>
+          <p class="subtitle">Press <kbd>P</kbd> or click Resume to continue.</p>
+          <div class="modal-actions">
+            <button id="resumeBtn" class="btn btn-primary">Resume</button>
+            <button id="pauseRestartBtn" class="btn">Restart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrong-way hidden" id="wrongWayBanner">↺ WRONG WAY</div>
+    </main>
+
+    <div class="touch-controls" id="touchControls">
+      <div class="touch-cluster">
+        <button class="touch-btn" data-key="left" aria-label="Steer Left">◀</button>
+        <button class="touch-btn" data-key="right" aria-label="Steer Right">▶</button>
+      </div>
+      <div class="touch-cluster">
+        <button class="touch-btn brake" data-key="down" aria-label="Brake">BRAKE</button>
+        <button class="touch-btn gas" data-key="up" aria-label="Accelerate">GAS</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
